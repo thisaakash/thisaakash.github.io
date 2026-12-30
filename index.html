@@ -4,10 +4,447 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>thisaakash - Portfolio</title>
+    <title>Aakash | DevOps Engineer at Simform</title>
+    <meta name="description" content="Aakash is a DevOps Engineer at Simform, building reliable, automated and observable cloud infrastructure.">
+    <meta name="theme-color" content="#0b1220">
+    <meta property="og:title" content="Aakash | DevOps Engineer at Simform">
+    <meta property="og:description" content="Reliable, automated and observable cloud infrastructure.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Ctext x='32' y='45' font-size='38' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%2322d3ee'%3EA%3C/text%3E%3C/svg%3E">
+    <style>
+        :root {
+            --bg: #0b1220;
+            --surface: #121b2e;
+            --surface-2: #19243b;
+            --border: #24314d;
+            --text: #e6edf7;
+            --muted: #9fb0c8;
+            --accent: #22d3ee;
+            --accent-dark: #0b1220;
+            --radius: 14px;
+            --nav-h: 64px;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        a { color: var(--accent); }
+        a:hover { text-decoration-thickness: 2px; }
+
+        :focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: 1rem;
+            top: -4rem;
+            background: var(--accent);
+            color: var(--accent-dark);
+            padding: .5rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            z-index: 100;
+            text-decoration: none;
+        }
+        .skip-link:focus { top: 1rem; }
+
+        .container {
+            width: 100%;
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        /* Nav */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(11, 18, 32, .85);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav {
+            min-height: var(--nav-h);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: .75rem;
+        }
+        .brand {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--text);
+            text-decoration: none;
+        }
+        .brand span { color: var(--accent); }
+        .nav-links {
+            display: flex;
+            gap: .1rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .nav-links a {
+            display: block;
+            padding: .5rem .6rem;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: .95rem;
+            border-radius: 8px;
+        }
+        .nav-links a:hover,
+        .nav-links a.active { color: var(--accent); }
+        .nav-links a.active { background: rgba(34, 211, 238, .1); }
+
+        /* Sections */
+        section {
+            padding: 4.5rem 0;
+            scroll-margin-top: var(--nav-h);
+        }
+        h1, h2, h3 { line-height: 1.2; margin: 0; }
+        h2 {
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+        }
+        h2::after {
+            content: "";
+            display: block;
+            width: 48px;
+            height: 4px;
+            margin-top: .6rem;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+        p { margin: 0 0 1rem; }
+
+        /* Hero */
+        .hero {
+            padding-top: 4rem;
+            padding-bottom: 5rem;
+            background: radial-gradient(ellipse at 80% 0%, rgba(34, 211, 238, .14), transparent 55%);
+        }
+        .eyebrow {
+            color: var(--accent);
+            font-weight: 600;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            font-size: .85rem;
+            margin-bottom: .75rem;
+        }
+        .hero h1 {
+            font-size: clamp(2.2rem, 8vw, 3.75rem);
+            margin-bottom: .75rem;
+        }
+        .hero .role {
+            font-size: clamp(1.15rem, 3.5vw, 1.6rem);
+            color: var(--muted);
+            margin-bottom: 1rem;
+        }
+        .hero .tagline {
+            max-width: 36rem;
+            color: var(--muted);
+            font-size: 1.05rem;
+            margin-bottom: 2rem;
+        }
+        .cta { display: flex; flex-wrap: wrap; gap: .75rem; }
+        .btn {
+            display: inline-block;
+            padding: .8rem 1.5rem;
+            border-radius: 999px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 2px solid var(--accent);
+            transition: transform .15s ease, background .15s ease;
+        }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-primary { background: var(--accent); color: var(--accent-dark); }
+        .btn-secondary { color: var(--accent); background: transparent; }
+        .btn-secondary:hover { background: rgba(34, 211, 238, .1); }
+
+        /* About */
+        .about-grid {
+            display: grid;
+            gap: 2rem;
+            align-items: center;
+        }
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--accent-dark);
+            background: linear-gradient(135deg, var(--accent), #6366f1);
+        }
+        .highlights {
+            list-style: none;
+            padding: 0;
+            margin: 1.25rem 0 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: .5rem;
+        }
+        .highlights li {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: .3rem .9rem;
+            font-size: .9rem;
+            color: var(--muted);
+        }
+
+        /* Skills */
+        .cards {
+            display: grid;
+            gap: 1rem;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            transition: transform .15s ease, border-color .15s ease;
+        }
+        .card:hover { transform: translateY(-3px); border-color: var(--accent); }
+        .card .icon {
+            width: 44px;
+            height: 44px;
+            display: grid;
+            place-items: center;
+            font-size: 1.4rem;
+            background: var(--surface-2);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+        .card h3 { font-size: 1.1rem; margin-bottom: .75rem; }
+        .chips {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: .4rem;
+        }
+        .chips li {
+            font-size: .85rem;
+            color: var(--accent);
+            background: rgba(34, 211, 238, .08);
+            border: 1px solid rgba(34, 211, 238, .25);
+            border-radius: 6px;
+            padding: .15rem .55rem;
+        }
+
+        /* Contact */
+        .contact-links {
+            list-style: none;
+            padding: 0;
+            margin: 1.5rem 0 0;
+            display: grid;
+            gap: .75rem;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        }
+        .contact-links a {
+            display: block;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1rem 1.25rem;
+            text-decoration: none;
+            color: var(--text);
+            overflow-wrap: anywhere;
+        }
+        .contact-links a:hover { border-color: var(--accent); }
+        .contact-links strong { display: block; color: var(--accent); }
+        .contact-links small { color: var(--muted); }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 1.5rem 0;
+            text-align: center;
+            color: var(--muted);
+            font-size: .9rem;
+        }
+
+        @media (min-width: 640px) {
+            .nav-links a { padding: .5rem .9rem; font-size: 1rem; }
+            .about-grid { grid-template-columns: 160px 1fr; gap: 3rem; }
+            .avatar { width: 160px; height: 160px; font-size: 4.5rem; }
+            section { padding: 6rem 0; }
+            .hero { padding-top: 6rem; }
+        }
+
+        @media (max-width: 420px) {
+            .brand { font-size: 1rem; }
+            .nav-links a { padding: .5rem .45rem; font-size: .88rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            * { transition: none !important; }
+        }
+    </style>
 </head>
 <body>
-    <h1>HELLO</h1>
-    <h3>I am Aakash</h3>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container nav">
+            <a class="brand" href="#home">Aakash<span>.</span></a>
+            <nav aria-label="Primary">
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <section id="home" class="hero">
+            <div class="container">
+                <p class="eyebrow">Hello, world</p>
+                <h1>Hi, I'm Aakash</h1>
+                <p class="role">DevOps Engineer at <a href="https://www.simform.com" target="_blank" rel="noopener noreferrer">Simform</a></p>
+                <p class="tagline">I build reliable, automated and observable cloud infrastructure.</p>
+                <div class="cta">
+                    <a class="btn btn-primary" href="#contact">Get in touch</a>
+                    <a class="btn btn-secondary" href="#skills">View skills</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="container">
+                <h2>About</h2>
+                <div class="about-grid">
+                    <div class="avatar" aria-hidden="true">A</div>
+                    <div>
+                        <!-- TODO(owner): replace this placeholder bio with your own words. -->
+                        <p>I'm a DevOps Engineer at <a href="https://www.simform.com" target="_blank" rel="noopener noreferrer">Simform</a>, where I help teams ship software faster and more safely by automating the path from commit to production.</p>
+                        <p>I care about repeatable infrastructure, fast feedback loops and systems that tell you what they are doing. When something breaks, I want it to be easy to find, fix and learn from.</p>
+                        <!-- TODO(owner): replace these placeholder highlights. -->
+                        <ul class="highlights">
+                            <li>Automation first</li>
+                            <li>Cloud native</li>
+                            <li>Reliability minded</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <div class="container">
+                <h2>Skills</h2>
+                <!-- TODO(owner): these skills and tools are typical DevOps placeholders. Edit them to match your real stack. -->
+                <div class="cards">
+                    <article class="card">
+                        <div class="icon" aria-hidden="true">&#9729;&#65039;</div>
+                        <h3>Cloud</h3>
+                        <ul class="chips"><li>AWS</li><li>Azure</li><li>GCP</li></ul>
+                    </article>
+                    <article class="card">
+                        <div class="icon" aria-hidden="true">&#128260;</div>
+                        <h3>CI/CD</h3>
+                        <ul class="chips"><li>Jenkins</li><li>GitHub Actions</li></ul>
+                    </article>
+                    <article class="card">
+                        <div class="icon" aria-hidden="true">&#128230;</div>
+                        <h3>Containers</h3>
+                        <ul class="chips"><li>Docker</li><li>Kubernetes</li></ul>
+                    </article>
+                    <article class="card">
+                        <div class="icon" aria-hidden="true">&#129521;</div>
+                        <h3>Infrastructure as Code</h3>
+                        <ul class="chips"><li>Terraform</li></ul>
+                    </article>
+                    <article class="card">
+                        <div class="icon" aria-hidden="true">&#128202;</div>
+                        <h3>Monitoring</h3>
+                        <ul class="chips"><li>Prometheus</li><li>Grafana</li></ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <h2>Contact</h2>
+                <p>Want to talk DevOps, infrastructure or automation? Reach out.</p>
+                <ul class="contact-links">
+                    <li>
+                        <a href="https://github.com/thisaakash" target="_blank" rel="noopener noreferrer">
+                            <strong>GitHub</strong>
+                            <small>github.com/thisaakash</small>
+                        </a>
+                    </li>
+                    <li>
+                        <!-- TODO(owner): replace your-linkedin-handle with your real LinkedIn profile URL. -->
+                        <a href="https://www.linkedin.com/in/your-linkedin-handle" target="_blank" rel="noopener noreferrer">
+                            <strong>LinkedIn</strong>
+                            <small>linkedin.com/in/your-linkedin-handle (placeholder)</small>
+                        </a>
+                    </li>
+                    <li>
+                        <!-- TODO(owner): replace this placeholder email address with your real one. -->
+                        <a href="mailto:your.email@example.com">
+                            <strong>Email</strong>
+                            <small>your.email@example.com (placeholder)</small>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">&copy; <span id="year">2025</span> Aakash. All rights reserved.</div>
+    </footer>
+
+    <script>
+        (function () {
+            var year = document.getElementById('year');
+            if (year) { year.textContent = new Date().getFullYear(); }
+
+            if (!('IntersectionObserver' in window)) { return; }
+            var links = document.querySelectorAll('.nav-links a');
+            var byId = {};
+            links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+
+            var observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting) { return; }
+                    links.forEach(function (a) { a.classList.remove('active'); a.removeAttribute('aria-current'); });
+                    var link = byId[entry.target.id];
+                    if (link) { link.classList.add('active'); link.setAttribute('aria-current', 'true'); }
+                });
+            }, { rootMargin: '-40% 0px -55% 0px' });
+
+            document.querySelectorAll('main section[id]').forEach(function (s) { observer.observe(s); });
+        })();
+    </script>
 </body>
 </html>
