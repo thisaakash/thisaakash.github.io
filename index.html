@@ -7,6 +7,24 @@
     <title>Aakash | DevOps Engineer at Simform</title>
     <meta name="description" content="Aakash is a DevOps Engineer at Simform, building reliable, automated and observable cloud infrastructure.">
     <meta name="theme-color" content="#0b1220">
+    <script>
+        (function () {
+            window.__setTheme = function (theme, persist) {
+                document.documentElement.setAttribute('data-theme', theme);
+                var meta = document.querySelector('meta[name="theme-color"]');
+                if (meta) { meta.setAttribute('content', theme === 'light' ? '#f8fafc' : '#0b1220'); }
+                if (persist) {
+                    try { localStorage.setItem('theme', theme); } catch (e) {}
+                }
+            };
+            var theme = null;
+            try { theme = localStorage.getItem('theme'); } catch (e) {}
+            if (theme !== 'light' && theme !== 'dark') {
+                theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            }
+            window.__setTheme(theme, false);
+        })();
+    </script>
     <meta property="og:title" content="Aakash | DevOps Engineer at Simform">
     <meta property="og:description" content="Reliable, automated and observable cloud infrastructure.">
     <meta property="og:type" content="website">
@@ -21,8 +39,23 @@
             --muted: #9fb0c8;
             --accent: #22d3ee;
             --accent-dark: #0b1220;
+            --accent-rgb: 34, 211, 238;
+            --header-bg: rgba(11, 18, 32, .85);
             --radius: 14px;
             --nav-h: 64px;
+        }
+
+        :root[data-theme="light"] {
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --surface-2: #e2e8f0;
+            --border: #cbd5e1;
+            --text: #0f172a;
+            --muted: #475569;
+            --accent: #155e75;
+            --accent-dark: #ffffff;
+            --accent-rgb: 21, 94, 117;
+            --header-bg: rgba(248, 250, 252, .85);
         }
 
         *, *::before, *::after { box-sizing: border-box; }
@@ -76,7 +109,7 @@
             position: sticky;
             top: 0;
             z-index: 50;
-            background: rgba(11, 18, 32, .85);
+            background: var(--header-bg);
             -webkit-backdrop-filter: blur(10px);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border);
@@ -112,7 +145,26 @@
         }
         .nav-links a:hover,
         .nav-links a.active { color: var(--accent); }
-        .nav-links a.active { background: rgba(34, 211, 238, .1); }
+        .nav-links a.active { background: rgba(var(--accent-rgb), .1); }
+
+        .nav nav { margin-left: auto; }
+        .theme-toggle {
+            display: inline-grid;
+            place-items: center;
+            width: 2.5rem;
+            height: 2.5rem;
+            flex: none;
+            padding: 0;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--surface);
+            color: var(--text);
+            cursor: pointer;
+        }
+        .theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
+        .theme-toggle .icon-moon { display: none; }
+        :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+        :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
 
         /* Sections */
         section {
@@ -139,7 +191,7 @@
         .hero {
             padding-top: 4rem;
             padding-bottom: 5rem;
-            background: radial-gradient(ellipse at 80% 0%, rgba(34, 211, 238, .14), transparent 55%);
+            background: radial-gradient(ellipse at 80% 0%, rgba(var(--accent-rgb), .14), transparent 55%);
         }
         .eyebrow {
             color: var(--accent);
@@ -177,7 +229,7 @@
         .btn:hover { transform: translateY(-2px); }
         .btn-primary { background: var(--accent); color: var(--accent-dark); }
         .btn-secondary { color: var(--accent); background: transparent; }
-        .btn-secondary:hover { background: rgba(34, 211, 238, .1); }
+        .btn-secondary:hover { background: rgba(var(--accent-rgb), .1); }
 
         /* About */
         .about-grid {
@@ -249,8 +301,8 @@
         .chips li {
             font-size: .85rem;
             color: var(--accent);
-            background: rgba(34, 211, 238, .08);
-            border: 1px solid rgba(34, 211, 238, .25);
+            background: rgba(var(--accent-rgb), .08);
+            border: 1px solid rgba(var(--accent-rgb), .25);
             border-radius: 6px;
             padding: .15rem .55rem;
         }
@@ -297,6 +349,17 @@
         @media (max-width: 420px) {
             .brand { font-size: 1rem; }
             .nav-links a { padding: .5rem .45rem; font-size: .88rem; }
+            .nav { gap: .5rem; }
+            .theme-toggle { width: 2.25rem; height: 2.25rem; }
+        }
+
+        @media (max-width: 360px) {
+            .container { padding: 0 1rem; }
+            .nav { gap: .35rem; }
+            .nav-links { gap: 0; }
+            .nav-links a { padding: .5rem .25rem; font-size: .8rem; }
+            .brand { font-size: .9rem; }
+            .theme-toggle { width: 2rem; height: 2rem; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -319,6 +382,15 @@
                     <li><a href="#contact">Contact</a></li>
                 </ul>
             </nav>
+            <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Dark mode" aria-pressed="true" title="Toggle dark mode">
+                <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+                </svg>
+                <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
         </div>
     </header>
 
@@ -426,6 +498,33 @@
 
     <script>
         (function () {
+            var toggle = document.getElementById('theme-toggle');
+            if (toggle) {
+                var root = document.documentElement;
+                var sync = function () {
+                    toggle.setAttribute('aria-pressed', root.getAttribute('data-theme') !== 'light' ? 'true' : 'false');
+                };
+                sync();
+                toggle.addEventListener('click', function () {
+                    window.__setTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light', true);
+                    sync();
+                });
+
+                // Follow live OS theme changes only while the visitor has no saved choice
+                if (window.matchMedia) {
+                    var mq = window.matchMedia('(prefers-color-scheme: light)');
+                    var onSystemChange = function (e) {
+                        var saved = null;
+                        try { saved = localStorage.getItem('theme'); } catch (err) {}
+                        if (saved === 'light' || saved === 'dark') { return; }
+                        window.__setTheme(e.matches ? 'light' : 'dark', false);
+                        sync();
+                    };
+                    if (mq.addEventListener) { mq.addEventListener('change', onSystemChange); }
+                    else if (mq.addListener) { mq.addListener(onSystemChange); }
+                }
+            }
+
             var year = document.getElementById('year');
             if (year) { year.textContent = new Date().getFullYear(); }
 
